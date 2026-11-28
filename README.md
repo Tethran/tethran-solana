@@ -30,18 +30,10 @@ What each wallet may do is decided by the connected wallet, not by a role switch
 
 Headless proof with two fresh wallets plus a third arbiter wallet: `CLUSTER=devnet npx tsx scripts/e2e-two-wallets.ts` (custom amounts, deliver, approve, release; dispute, 2-of-3 refund).
 
-## Built before vs during the hackathon
 
-This repo is a weekend port of [Tethran](https://github.com/Tethran/Tethran), which originally existed as an EVM / Sepolia app (TestUSDT, Solidity milestone escrow, a TypeScript backend and Policy Service) built for the W3Node hackathon. That chain layer is **not** in this repository.
+**Built during Dev3pack (27–29 November 2026):**
 
-**Already existed (not built during Dev3pack):**
-
-- The product idea: milestone escrow, approval, dispute, refund, a platform fee, and settlement receipts.
-- The web UI under `app/` — Vite, React, TanStack Start, Tailwind, shadcn/ui, role dashboards, invoice and escrow screens. It was rewired to Solana this weekend; the original Ethereum/Solidity contracts were replaced, not reused.
-
-**Built during Dev3pack (27–29 November 2026), from the first commit in this repo onward:**
-
-- A new Rust / Anchor program, `tethran_escrow`, deployed on Solana devnet (`2hjCkuL2dt6S5xSjPUNqKEx35gBovK7v6JPfmrdxuC9p`): PDA escrow vault, mock USDC faucet, `create_and_fund`, `approve`, `dispute`, on-chain 2-of-3 `cast_decision`, permissionless `release` with a 5% fee, timeout `refund`, `submit_delivery`, and a Receipt PDA (tokenized invoice).
+- A Rust / Anchor program, `tethran_escrow`, deployed on Solana devnet (`2hjCkuL2dt6S5xSjPUNqKEx35gBovK7v6JPfmrdxuC9p`): PDA escrow vault, mock USDC faucet, `create_and_fund`, `approve`, `dispute`, on-chain 2-of-3 `cast_decision`, permissionless `release` with a 5% fee, timeout `refund`, `submit_delivery`, and a Receipt PDA (tokenized invoice).
 - The TypeScript escrow client (`lib/escrow`) on `@anchor-lang/core` 1.2.2, `@solana/web3.js`, `@solana/spl-token`, and Solana wallet adapter (Phantom, Solflare), plus Solana Actions / Blinks.
 - AI delivery check (live Groq, with Gemini as a fallback): evidence from a GitHub repo and a live URL, scored against each acceptance criterion, with the verdict hash written on-chain.
 - Firecrawl v2 (`POST /v2/scrape`) as the live-URL evidence source, with an **Evidence fetched via Firecrawl** badge when a source was actually scraped that way.
@@ -57,7 +49,6 @@ Original Tethran team, whose UI and product this port starts from:
 
 - **Benedict Isaac** — Engineering
 - **Sarah Terwase** — Product Manager
-- **Gideon Wada** — Design and Motion
 
 Solana program and hackathon port by Benedict Isaac for Dev3pack 2026.
 
